@@ -1,5 +1,5 @@
 import { ArtSlot } from '../../components/parchment'
-import { BLD_POS, BLD_FACADES } from './constants'
+import { BLD_POS, BLD_FACADES, BUILDING_ART } from './constants'
 
 export default function VilBuilding({
   id,
@@ -13,13 +13,14 @@ export default function VilBuilding({
   const p = position ?? BLD_POS[id]
   if (!p || !info) return null
   // BLDUNL05 — un bâtiment verrouillé prime sur « fermé » (raison + 🔒 + grisé).
-  const dimmed = locked || closed
+  const state = locked ? 'locked' : closed ? 'closed' : 'open'
   return (
     <div
       className={`bld${position ? ' bld-scene' : ''}${locked ? ' bld-locked' : ''}`}
       role="button"
       tabIndex={0}
       aria-label={info.name}
+      data-state={state}
       onKeyDown={(event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault()
@@ -30,8 +31,7 @@ export default function VilBuilding({
         left: `${p.x}%`,
         top: `${p.y}%`,
         ...(position ? { width: `${p.width}%`, zIndex: 10 + Math.round(p.y) } : {}),
-        opacity: dimmed ? 0.55 : 1,
-        filter: dimmed ? 'grayscale(0.5)' : 'none',
+        '--art-bottom': `${BUILDING_ART[id]?.bottomInset ?? 0}%`,
       }}
       onClick={onClick}
       title={locked ? lockReason : closed ? 'Closed' : undefined}
@@ -42,7 +42,7 @@ export default function VilBuilding({
         <ArtSlot
           className="bld-facade"
           caption={info.name}
-          src={`/buildings/${id}.png`}
+          src={BUILDING_ART[id].src}
           w={170}
           h={150}
         />
@@ -54,9 +54,7 @@ export default function VilBuilding({
       <div className="bld-sign">
         <span>{locked ? '🔒' : info.icon}</span>
         {info.name}
-        {!locked && closed && (
-          <span style={{ marginLeft: 4, fontSize: '0.7em', opacity: 0.8 }}>🔒</span>
-        )}
+        {state !== 'open' && <span className="bld-state">{locked ? 'Locked' : 'Closed'}</span>}
       </div>
     </div>
   )

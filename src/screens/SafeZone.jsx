@@ -156,7 +156,7 @@ export default function SafeZone() {
           ← Map
         </button>
 
-        <div className="zone-header vil-header">
+        <div className="zone-header vil-header" data-testid="village-header">
           <div className="t-zone zh-title">{location.name}</div>
           <div className="t-sub zh-sub">
             {isCity ? '🏰 Major City' : '🏘 Village'} · {zone.name}
@@ -187,7 +187,7 @@ export default function SafeZone() {
             {buildingCards}
           </GreywatchScene>
         ) : (
-          <>
+          <div className="village-plan" data-testid="village-plan">
             {/* Place centrale en terre battue */}
             <div className="vil-square" />
 
@@ -213,16 +213,16 @@ export default function SafeZone() {
             </svg>
 
             {/* Puits au centre */}
-            <div className="vil-well">
-              <ArtSlot caption="village well" w={84} h={66} />
+            <div className="vil-well" data-testid="village-well">
+              <ArtSlot caption="village well" src="/villages/greywatch/well.png" w={140} h={140} />
             </div>
 
             {/* Bâtiments */}
             {buildingCards}
 
             {/* Héros près du puits */}
-            <HeroAvatar x="50%" y="40%" name={hero.name} src={HERO_SPRITE} />
-          </>
+            <HeroAvatar x="45%" y="50%" name={hero.name} src={HERO_SPRITE} grounded />
+          </div>
         )}
       </div>
 

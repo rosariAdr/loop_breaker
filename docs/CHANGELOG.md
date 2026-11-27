@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - « Exit Combat » termine en retraite sans récompense, au lieu d'accorder une victoire artificielle ; la série du Sentinelle est remise à zéro.
 - Journal des quêtes rendu au-dessus de la sidebar via un portail ; retour à Ironhaven après Malachar pour éviter un node Map 2 sans chemin navigable.
 
+- Villages : canevas fixe avant scale, polices chargées correctement, bâtiments fermés/verrouillés opaques avec état lisible ; ancrage des sprites et éclairage de Greywatch harmonisés. Millhaven/Ironhaven : puits illustré, façades détourées de l’entraîneuse et du maître forgeron, dégagement du titre et de l’Académie. Sources originales conservées.
+
 ---
 
 ## [0.2.0] - 2026-07-20

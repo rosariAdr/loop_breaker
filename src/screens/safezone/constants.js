@@ -8,9 +8,18 @@ export const BLD_POS = {
   alchemy: { x: 70, y: 82 },
   master_smith: { x: 50, y: 88 },
   guild: { x: 50, y: 16 }, // GLD01 — au centre de la place, en ville
-  academy: { x: 50, y: 66 }, // ACA05 — créneau central-bas libre (sinon VilBuilding rendait null → Académie invisible/inaccessible)
+  academy: { x: 50, y: 71 }, // Sous le puits, avec une marge même aux petites résolutions.
 }
 
-// VIL-FACADE01 — bâtiments qui ont une vraie façade dans /public/buildings/<id>.png :
-// affichés en GRAND et SANS cadre parchemin. Les autres (+ le puits) gardent le placeholder encadré.
-export const BLD_FACADES = new Set(['inn', 'church', 'merchant', 'alchemy', 'blacksmith'])
+// Façades détourées, affichées sans cadre. Académie/Guilde gardent le repli légendé.
+// bottomInset = marge basse du contenu alpha >= 128, en % de la hauteur PNG.
+export const BUILDING_ART = {
+  inn: { src: '/buildings/inn.png', bottomInset: 7.52 },
+  church: { src: '/buildings/church.png', bottomInset: 5.57 },
+  merchant: { src: '/buildings/merchant.png', bottomInset: 8.79 },
+  alchemy: { src: '/buildings/alchemy.png', bottomInset: 6.64 },
+  blacksmith: { src: '/buildings/blacksmith.png', bottomInset: 5.66 },
+  knight_trainer: { src: '/buildings/knight_trainer-scene.png', bottomInset: 10.45 },
+  master_smith: { src: '/buildings/master_smith-scene.png', bottomInset: 4.94 },
+}
+export const BLD_FACADES = new Set(Object.keys(BUILDING_ART))

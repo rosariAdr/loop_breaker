@@ -2,7 +2,13 @@
 
 > **Comment utiliser ce fichier** : copier-coller (ou attacher) dans une conversation Claude Chat ou Claude Code pour reprendre le projet. Self-contained — un Claude sans contexte peut le lire en 5 min et comprendre l'état complet. **Mettre à jour à chaque fin de session.** Backlog détaillé : `TASKS.md`. Historique : `docs/CHANGELOG.md`. Specs de design : `docs/DESIGN.md`. *(Toute la doc est dans `docs/` — REORG01.)*
 
-**Dernière mise à jour : 2026-11-05** — campagne principale complète jusqu'à Malachar, trois fils facultatifs et épreuve répétable du Sentinelle. Sauvegardes v4. Détail : `docs/design/QUEST_CAMPAIGN_IDLE.md` et `[Unreleased]` du changelog.
+**Dernière mise à jour : 2026-11-27** — corrections visuelles des villages sur `feat/v1.38_village_relooking`, campagne et sauvegardes v4 conservées. Détail : `docs/design/VILLAGE_VISUAL_FIXES.md` et `[Unreleased]` du changelog.
+
+### Villages — correction du rendu (27 novembre 2026)
+
+- Stage logique conservé avant scale ; polices chargées depuis HTML ; bâtiments Closed/Locked opaques et légendés. Ancrage du héros limité aux villages, marges des sprites et éclairage de Greywatch ajustés.
+- Façades détourées entraîneuse/maître forgeron réutilisées depuis l’historique, originaux conservés ; puits illustré dans les plans génériques ; titre, Guilde et Académie dégagés. Millhaven/Ironhaven gardent leur direction parchemin ; Map 2 reste gelée.
+- Régressions reproduites avant correction, revue croisée et porte complète vertes le 27 novembre 2026 ; détails dans `docs/design/VILLAGE_VISUAL_FIXES.md`. Validation de cette branche distincte de la recette de release et des compteurs consolidés sur `dev`.
 
 ### Campagne livrée le 5 novembre 2026
 

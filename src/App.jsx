@@ -234,7 +234,7 @@ function App() {
 
   return (
     <div className="lb-stage">
-      <div className="lb-canvas">
+      <div className="lb-canvas" data-testid="game-canvas">
         {/* UI09 — déroulé de parchemin (≤340ms, non bloquant ; neutralisé par le réglage Animations) */}
         {zoneWipe > 0 && (
           <div key={zoneWipe} className="parch-wipe" data-testid="zone-wipe" aria-hidden="true" />

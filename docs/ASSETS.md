@@ -17,10 +17,10 @@ Licences brutes archivées dans `public/ASSET_LICENSES/` (committé avec les ass
 | Asset | Fichiers | Source | Statut |
 |---|---|---|---|
 | **Héros** (placeholder) | `public/sprites/hero/{idle,walking,dying}/NN.png` | CraftPix — *Chibi Necromancer of the Shadow* (variant 1) | ⚠️ **Placeholder** : rend plus sinistre qu'héroïque → à remplacer par un chibi héroïque lumineux **sans toucher au layout**. Mapping : `idle` = repos/carte, `walking` = déplacement entre nodes, `dying` = mort en combat. |
-| Façades de bâtiments | `public/buildings/<id>.png` | générées (figurines) | ✅ **5/9 liées** (inn/church/merchant/alchemy/blacksmith) ; reste master_smith/knight_trainer/academy/guild → placeholder légendé |
+| Façades de bâtiments | `public/buildings/<id>.png` | générées (figurines) | ✅ **7/9 liées** (inn/church/merchant/alchemy/blacksmith + variantes `knight_trainer-scene.png` et `master_smith-scene.png`) ; academy/guild → placeholder légendé ; originaux conservés |
 | Monstres de surface | `public/monsters/<id>.png` (+ variantes `_2/_3`) | générées (figurines sur socle) | ✅ **16/16 liés** (via `MonsterPortrait`, fallback emoji) |
 | Boss / Grimspire / réserve | — | à sourcer | ❌ emoji fallback |
-| Déco (well/hens/barrels) | — | à sourcer | ❌ manquant |
+| Puits et décors Greywatch | `public/villages/greywatch/` | générés | ✅ Puits partagé avec les plans génériques ; autres décors propres à Greywatch |
 
 ## Couche B — Portraits pixel (dialogue UNIQUEMENT, 128×128, 6 émotions)
 
@@ -44,3 +44,7 @@ Cinzel + Crimson Text (Google Fonts).
 
 ## Icônes
 Emoji en stand-in (⚔ 🛡 🪙 🌙 🛏 🍺 ⛪ 🎪 🔒 ☀ ⚡ ✦) → remplacer par un set SVG (ex. game-icons.net, CC BY) recoloré à la palette.
+
+## Variantes de façades pour les villages
+
+Les variantes détourées `public/buildings/knight_trainer-scene.png` et `public/buildings/master_smith-scene.png` proviennent du correctif historique `4ed4c49` (ImageGen, édition avec transparence). Intégration sélective le 27 novembre 2026 ; sources originales inchangées. Prompts et limites : [corrections visuelles des villages](design/VILLAGE_VISUAL_FIXES.md#assets-et-prompts).

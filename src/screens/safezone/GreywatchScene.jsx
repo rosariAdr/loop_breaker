@@ -14,6 +14,7 @@ function ScenerySprite({ sprite }) {
         top: `${sprite.y}%`,
         width: `${sprite.width}%`,
         zIndex: 10 + Math.round(sprite.y),
+        '--sprite-bottom': `${sprite.bottomInset ?? 0}%`,
       }}
     />
   )
@@ -47,7 +48,7 @@ export default function GreywatchScene({ tick, heroName, buildings, onLeave, chi
             <ScenerySprite key={npc.id} sprite={npc} />
           ))}
         {children}
-        <HeroAvatar {...GREYWATCH_SCENE.hero} name={heroName} />
+        <HeroAvatar {...GREYWATCH_SCENE.hero} name={heroName} grounded />
         {GREYWATCH_SCENE.exits.map((exit) => (
           <button
             key={exit.id}

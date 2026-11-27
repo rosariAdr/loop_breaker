@@ -53,6 +53,7 @@ export function ArtSlot({ caption, src, w, h, round, glow, style, className = ''
  * @param {boolean} [props.walking] - joue le cycle de marche
  * @param {number} [props.walkFrames] - nb de frames de marche
  * @param {number} [props.walkFps] - cadence de marche
+ * @param {boolean} [props.grounded] - ancrage au sol des scènes village (opt-in)
  */
 export function HeroAvatar({
   x,
@@ -64,6 +65,7 @@ export function HeroAvatar({
   walking = false,
   walkFrames = 24,
   walkFps = 28,
+  grounded = false,
 }) {
   const animated = idleFrames > 1
   const [frame, setFrame] = useState(0)
@@ -88,7 +90,11 @@ export function HeroAvatar({
     : src
 
   return (
-    <div className="hero-avatar" style={{ left: x, top: y }}>
+    <div
+      className={`hero-avatar${grounded ? ' hero-grounded' : ''}`}
+      data-testid="hero-avatar"
+      style={{ left: x, top: y }}
+    >
       <div className="hero-sprite">
         {frameSrc ? (
           <img src={frameSrc} alt="" draggable={false} />
@@ -98,7 +104,7 @@ export function HeroAvatar({
           </span>
         )}
       </div>
-      <div className="hero-glow" />
+      <div className="hero-glow" data-testid="hero-ground" />
       <div className="hero-name">{name}</div>
     </div>
   )
