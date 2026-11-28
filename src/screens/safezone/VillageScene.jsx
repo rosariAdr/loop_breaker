@@ -1,14 +1,11 @@
 import { HeroAvatar } from '../../components/parchment'
-import { GREYWATCH_SCENE, getVillageLighting, isVillageNpcVisible } from './villageScenes'
+import { getVillageLighting, isVillageNpcVisible } from './villageScenes'
 
 function ScenerySprite({ sprite }) {
   return (
-    <img
-      className="greywatch-sprite"
-      src={sprite.src}
-      alt={sprite.alt}
-      title={sprite.alt}
-      draggable={false}
+    <div
+      className="village-sprite"
+      data-testid={sprite.id === 'well' ? 'village-well' : undefined}
       style={{
         left: `${sprite.x}%`,
         top: `${sprite.y}%`,
@@ -16,45 +13,50 @@ function ScenerySprite({ sprite }) {
         zIndex: 10 + Math.round(sprite.y),
         '--sprite-bottom': `${sprite.bottomInset ?? 0}%`,
       }}
-    />
+    >
+      <img src={sprite.src} alt={sprite.alt} title={sprite.alt} draggable={false} />
+    </div>
   )
 }
 
-export default function GreywatchScene({ tick, heroName, buildings, onLeave, children }) {
+export default function VillageScene({ scene, tick, heroName, buildings, onLeave, children }) {
   const lighting = getVillageLighting(tick)
-  const background = `${GREYWATCH_SCENE.root}/background-${lighting}.png`
+  const background = `${scene.root}/background-${lighting}.png`
 
   return (
-    <div className="greywatch-viewport" style={{ '--village-background': `url("${background}")` }}>
+    <div className="village-viewport" style={{ '--village-background': `url("${background}")` }}>
       <section
-        className={`greywatch-scene greywatch-${lighting}`}
-        aria-label="Greywatch village"
+        className={`village-scene village-${lighting}`}
+        aria-label={scene.label}
+        data-testid="village-scene"
+        data-village={scene.id}
         data-lighting={lighting}
       >
         <img
-          className="greywatch-background"
+          className="village-background"
           src={background}
-          alt="Greywatch countryside and watchtower"
+          alt={scene.backgroundAlt}
+          data-testid="village-background"
           draggable={false}
         />
-        {GREYWATCH_SCENE.decorations
+        {scene.decorations
           .filter((sprite) => !buildings.includes(sprite.replacedBy))
           .map((sprite) => (
             <ScenerySprite key={sprite.id} sprite={sprite} />
           ))}
-        {GREYWATCH_SCENE.npcs
+        {scene.npcs
           .filter((npc) => isVillageNpcVisible(npc, tick))
           .map((npc) => (
             <ScenerySprite key={npc.id} sprite={npc} />
           ))}
         {children}
-        <HeroAvatar {...GREYWATCH_SCENE.hero} name={heroName} grounded />
-        {GREYWATCH_SCENE.exits.map((exit) => (
+        <HeroAvatar {...scene.hero} name={heroName} grounded />
+        {scene.exits.map((exit) => (
           <button
             key={exit.id}
-            className="greywatch-exit"
+            className="village-exit"
             style={{ left: `${exit.x}%`, top: `${exit.y}%` }}
-            aria-label={exit.label}
+            aria-label={exit.label ?? `Leave ${scene.name} through the ${exit.id} gate`}
             title="Return to the world map"
             onClick={onLeave}
           >

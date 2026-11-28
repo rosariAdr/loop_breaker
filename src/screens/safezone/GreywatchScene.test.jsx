@@ -2,13 +2,21 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
-import GreywatchScene from './GreywatchScene'
+import VillageScene from './VillageScene'
 import { GREYWATCH_SCENE, getVillageLighting } from './villageScenes'
 
 afterEach(cleanup)
 
 function Scene(props) {
-  return <GreywatchScene tick={12} heroName="Kael" buildings={['inn', 'church']} {...props} />
+  return (
+    <VillageScene
+      scene={GREYWATCH_SCENE}
+      tick={12}
+      heroName="Kael"
+      buildings={['inn', 'church']}
+      {...props}
+    />
+  )
 }
 
 describe('Greywatch — éclairage et décor', () => {

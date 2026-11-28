@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-11-27",
+  "tool": "imagegen (outil intégré)",
+  "purpose": "Scènes peintes de Millhaven/Ironhaven et façades Académie/Guilde",
+  "assets": [
+    {
+      "file": "public/villages/millhaven/background-day.png",
+      "source": "exec-64b7ed2e-fc44-40d7-943e-aa9e11966d40.png",
+      "prompt": "Use case: style-transfer. Asset type: production 2D game background for Millhaven in Loop Breaker, landscape 1536x1024, 3:2. Input reference: the Greywatch daytime background is the style, perspective and composition-quality reference. Create a DISTINCT Millhaven village background, replacing the environment rather than copying the watchtower and circular Greywatch walls. Same warm hand-painted medieval fantasy storybook art, clean ink contours, detailed foliage and stone, same slightly elevated three-quarter camera, readable game-map proportions. Millhaven is a village at the crossroads of caravan routes in Ashenvale: a small watermill and stream at the distant upper left, timber bridge and fields in the upper landscape, practical timber palisade/hedges around a spacious packed-earth meeting square, a convoy road entering at bottom center and another exit near upper right. The foreground/main square must remain mostly OPEN EMPTY ground for separate clickable building sprites and a hero/well: clear flat plots centered at normalized feet coordinates (30%,44%), (70%,44%), (85%,62%), (76%,80%), (16%,62%), (22%,82%), (47%,84%); clear center around (50%,61%). Subtle connected dirt paths link plots; sparse grass, small flowers and a few lamps only around edges. All actual inn/church/merchant/forge/trainer/alchemy buildings, well and cart will be overlaid by code: DO NOT bake these buildings, well, people, characters or labels into the main square. Landmark watermill stays far in the upper background, not in clickable plots. Bright clear daytime, warm gentle sunlight, green/gold fields, blue sky. No text, no UI, no borders, no watermark. Fill the image edge to edge. Preserve the reference art family, but give Millhaven its own identifiable layout and landscape.",
+      "reference": "public/villages/greywatch/background-day.png",
+      "selected": true
+    },
+    {
+      "file": "public/villages/ironhaven/background-day.png",
+      "source": "exec-2f67fb19-84ee-4ee4-a2ee-004d01cf9a46.png",
+      "prompt": "Use case: style-transfer. Asset type: production 2D game background for Ironhaven in Loop Breaker, landscape 1536x1024, 3:2. Input reference: Greywatch daytime background is the exact painterly ink/foliage/medieval art-family and elevated three-quarter camera reference. Create a DISTINCT fortified major-city courtyard for Ironhaven in Ashenvale, urban and crafted stone rather than another rural circular village. Warm hand-painted medieval fantasy storybook illustration with clean contours and rich stone texture, practical timber roofs and muted crimson pennants. Across the UPPER background only: a strong fortified gatehouse, distant clustered city rooftops and crenellated stone towers against green forested hills. The main courtyard is spacious empty pale weathered cobblestone plaza, with subtle paving paths/rings and moss at the edges, a road entrance at bottom center and a secondary city gate near upper right. Reserve clear flat ground for separate clickable building sprites at normalized FEET positions (20%,49%) inn, (81%,47%) church, (50%,43%) guild, (84%,69%) merchant, (72%,82%) academy, (14%,77%) forge, (47%,86%) alchemist; open center (50%,62%) for a separate well and hero. Keep the area behind these plots empty or with very low paving details; no baked-in foreground buildings, people, wells or carts. Place tall decorative walls/towers only on the far margins/upper distance so they cannot overlap these plots. Include a few unobtrusive lamps around the margins. Sunlit clear daytime, warm cream stone and honey-brown timbers, slate-grey city details, balanced greens and blue sky, pleasant readable scene. No text, lettering, symbols as labels, UI, border or watermark. Fill image edge to edge. Match reference perspective and detail density, while conveying a larger fortified trading/adventurer city.",
+      "reference": "public/villages/greywatch/background-day.png",
+      "selected": true
+    },
+    {
+      "file": "public/villages/millhaven/background-afternoon.png",
+      "source": "exec-c7937a11-6301-422d-8005-c7170d562ac1.png",
+      "prompt": "Use case: lighting-weather. Asset type: production millhaven afternoon background variant for the same 2D medieval fantasy game. Edit target: the provided daytime background of millhaven. Change ONLY the lighting, sky illumination and lamp/window glow to this time of day: Late-afternoon golden sunlight, slightly warmer golden highlights and gently longer coherent shadows; bright and readable. Strict invariants: preserve EXACT canvas size/aspect ratio 1536x1024 3:2, camera, framing, perspective, pixel locations, silhouettes and dimensions of every wall, gate, tree, path, paving/grass, distant building, landmark, lamp and open building plot. Do not add/remove/move/redesign ANY object. Do not add buildings, characters, fog covering plots, labels, UI, text or borders. Empty ground areas must remain empty for interactive sprites placed later by code. Match the same detailed warm ink-and-paint storybook art. This is the same scene viewed later in the SAME day, not a new scene or season.",
+      "reference": "public/villages/millhaven/background-day.png",
+      "selected": true
+    },
+    {
+      "file": "public/villages/millhaven/background-dusk.png",
+      "source": "exec-476ea893-e9d9-4c51-b80b-45ae5740d2ec.png",
+      "prompt": "Use case: lighting-weather. Asset type: production millhaven dusk background variant for the same 2D medieval fantasy game. Edit target: the provided daytime background of millhaven. Change ONLY the lighting, sky illumination and lamp/window glow to this time of day: Early twilight at sunset, peach and muted lavender sky, softly cool ground shadows, warm amber light from every existing lamp and windows of the distant landmark; keep the foreground clear enough to play. Strict invariants: preserve EXACT canvas size/aspect ratio 1536x1024 3:2, camera, framing, perspective, pixel locations, silhouettes and dimensions of every wall, gate, tree, path, paving/grass, distant building, landmark, lamp and open building plot. Do not add/remove/move/redesign ANY object. Do not add buildings, characters, fog covering plots, labels, UI, text or borders. Empty ground areas must remain empty for interactive sprites placed later by code. Match the same detailed warm ink-and-paint storybook art. This is the same scene viewed later in the SAME day, not a new scene or season.",
+      "reference": "public/villages/millhaven/background-day.png",
+      "selected": true
+    },
+    {
+      "file": "public/villages/millhaven/background-night.png",
+      "source": "exec-d602b61b-c2b9-4b16-b477-854d95025adf.png",
+      "prompt": "Use case: lighting-weather. Asset type: production millhaven night background variant for the same 2D medieval fantasy game. Edit target: the provided daytime background of millhaven. Change ONLY the lighting, sky illumination and lamp/window glow to this time of day: Clear blue moonlit night, deep blue sky with a few stars, silver-blue moonlight over the ground, warm amber glow from all existing lanterns and distant landmark windows. Night scene must remain legible: medium-blue readable ground and defined edges, never near-black. Strict invariants: preserve EXACT canvas size/aspect ratio 1536x1024 3:2, camera, framing, perspective, pixel locations, silhouettes and dimensions of every wall, gate, tree, path, paving/grass, distant building, landmark, lamp and open building plot. Do not add/remove/move/redesign ANY object. Do not add buildings, characters, fog covering plots, labels, UI, text or borders. Empty ground areas must remain empty for interactive sprites placed later by code. Match the same detailed warm ink-and-paint storybook art. This is the same scene viewed later in the SAME day, not a new scene or season.",
+      "reference": "public/villages/millhaven/background-day.png",
+      "selected": true
+    },
+    {
+      "file": "public/villages/ironhaven/background-afternoon.png",
+      "source": "exec-dcaceaa7-4490-40bd-96ea-fcadbe096a3d.png",
+      "prompt": "Use case: lighting-weather. Asset type: production ironhaven afternoon background variant for the same 2D medieval fantasy game. Edit target: the provided daytime background of ironhaven. Change ONLY the lighting, sky illumination and lamp/window glow to this time of day: Late-afternoon golden sunlight, slightly warmer golden highlights and gently longer coherent shadows; bright and readable. Strict invariants: preserve EXACT canvas size/aspect ratio 1536x1024 3:2, camera, framing, perspective, pixel locations, silhouettes and dimensions of every wall, gate, tree, path, paving/grass, distant building, landmark, lamp and open building plot. Do not add/remove/move/redesign ANY object. Do not add buildings, characters, fog covering plots, labels, UI, text or borders. Empty ground areas must remain empty for interactive sprites placed later by code. Match the same detailed warm ink-and-paint storybook art. This is the same scene viewed later in the SAME day, not a new scene or season.",
+      "reference": "public/villages/ironhaven/background-day.png",
+      "selected": true
+    },
+    {
+      "file": "public/villages/ironhaven/background-dusk.png",
+      "source": "exec-e6384cf8-9e4f-4f40-ba45-7dd1ba4add6b.png",
+      "prompt": "Use case: lighting-weather. Asset type: production ironhaven dusk background variant for the same 2D medieval fantasy game. Edit target: the provided daytime background of ironhaven. Change ONLY the lighting, sky illumination and lamp/window glow to this time of day: Early twilight at sunset, peach and muted lavender sky, softly cool ground shadows, warm amber light from every existing lamp and windows of the distant landmark; keep the foreground clear enough to play. Strict invariants: preserve EXACT canvas size/aspect ratio 1536x1024 3:2, camera, framing, perspective, pixel locations, silhouettes and dimensions of every wall, gate, tree, path, paving/grass, distant building, landmark, lamp and open building plot. Do not add/remove/move/redesign ANY object. Do not add buildings, characters, fog covering plots, labels, UI, text or borders. Empty ground areas must remain empty for interactive sprites placed later by code. Match the same detailed warm ink-and-paint storybook art. This is the same scene viewed later in the SAME day, not a new scene or season.",
+      "reference": "public/villages/ironhaven/background-day.png",
+      "selected": true
+    },
+    {
+      "file": "public/villages/ironhaven/background-night.png",
+      "source": "exec-d15486cb-f61e-4eb6-b56c-3983fda1344a.png",
+      "prompt": "Use case: lighting-weather. Asset type: production ironhaven night background variant for the same 2D medieval fantasy game. Edit target: the provided daytime background of ironhaven. Change ONLY the lighting, sky illumination and lamp/window glow to this time of day: Clear blue moonlit night, deep blue sky with a few stars, silver-blue moonlight over the ground, warm amber glow from all existing lanterns and distant landmark windows. Night scene must remain legible: medium-blue readable ground and defined edges, never near-black. Strict invariants: preserve EXACT canvas size/aspect ratio 1536x1024 3:2, camera, framing, perspective, pixel locations, silhouettes and dimensions of every wall, gate, tree, path, paving/grass, distant building, landmark, lamp and open building plot. Do not add/remove/move/redesign ANY object. Do not add buildings, characters, fog covering plots, labels, UI, text or borders. Empty ground areas must remain empty for interactive sprites placed later by code. Match the same detailed warm ink-and-paint storybook art. This is the same scene viewed later in the SAME day, not a new scene or season.",
+      "reference": "public/villages/ironhaven/background-day.png",
+      "selected": true
+    },
+    {
+      "file": "public/buildings/guild-scene.png",
+      "source": "exec-5ac92b1b-49d7-4081-a04e-76529a2ef5a6.png",
+      "prompt": "Use case: style-transfer. Asset type: isolated transparent 2D clickable building sprite for Loop Breaker, square 1024x1024. Input images are STYLE and PERSPECTIVE references: the existing inn and church sprites. Create an adventurers' guildhall: welcoming substantial medieval timber-and-cream-stone hall, central arched open doorway, two small wings, red-brown tiled roof, a modest blank shield with crossed swords above the entry, rolled notices on a sideboard with no readable writing, warm amber windows and a small supply chest. Match exactly the hand-painted medieval fantasy storybook illustration family, clear dark ink contours, warm natural building materials, detailed but readable at small size, slightly elevated three-quarter view with full front and right side, same ground-plane perspective and relative architectural scale as the supplied buildings. Single building centered, full silhouette entirely in frame, no people. A compact irregular cobblestone/earth patch directly beneath the building only. Keep 5-8% transparent margin around the silhouette and at the bottom so the sprite has clean alpha edges. Daytime neutral warm lighting suitable for runtime time-of-day filters. Truly transparent alpha background, no solid background, no beige rectangle, no checkerboard, no surrounding scenery. No text or lettering, UI, border, watermark or extra detached objects.",
+      "reference": [
+        "public/buildings/inn.png",
+        "public/buildings/church.png"
+      ],
+      "selected": false
+    },
+    {
+      "file": "public/buildings/academy-scene.png",
+      "source": "exec-83c74700-a214-48a8-aadd-2dac17ee8364.png",
+      "prompt": "Use case: style-transfer. Asset type: isolated transparent 2D clickable building sprite for Loop Breaker, square 1024x1024. Input images are STYLE and PERSPECTIVE references: the existing inn and church sprites. Create a medieval academy of magic: compact cream-stone scholarly hall with one modest round tower, slate-blue and muted violet pointed roofs, central arched doorway, glowing pale-blue round window with a simple star/book emblem, a few books and potted climbing ivy near the entry, warm amber lower windows. Match exactly the hand-painted medieval fantasy storybook illustration family, clear dark ink contours, warm natural building materials, detailed but readable at small size, slightly elevated three-quarter view with full front and right side, same ground-plane perspective and relative architectural scale as the supplied buildings. Single building centered, full silhouette entirely in frame, no people. A compact irregular cobblestone/earth patch directly beneath the building only. Keep 5-8% transparent margin around the silhouette and at the bottom so the sprite has clean alpha edges. Daytime neutral warm lighting suitable for runtime time-of-day filters. Truly transparent alpha background, no solid background, no beige rectangle, no checkerboard, no surrounding scenery. No text or lettering, UI, border, watermark or extra detached objects.",
+      "reference": [
+        "public/buildings/inn.png",
+        "public/buildings/church.png"
+      ],
+      "selected": false
+    },
+    {
+      "file": "public/buildings/guild-scene.png",
+      "source": "exec-f2ccd5a9-dba1-42f4-ba2e-3aa081efa423.png",
+      "prompt": "Use case: precise-object-edit. Edit target: this isolated transparent medieval building game sprite. Technical edge cleanup only: remove the unnatural vivid RED/MAGENTA matte fringe and scattered red pixels along the outer silhouette, especially along the cobblestone base and around small rooftop ornaments. Replace contaminated edge colors with locally correct neutral stone/wood/roof outline colors and clean antialiasing against transparent alpha. Preserve the entire building design, all interior colors and textures, signage symbols, windows, geometry, composition, scale, canvas dimensions and transparent margins exactly. Keep natural red-brown roof tiles and any intentional red banners INSIDE the building unchanged. Preserve true alpha transparency; no colored backdrop, no checkerboard, no beige rectangle. Do not redraw or add anything. Production-ready clean cutout with NO colored halo on either light cream or dark blue backgrounds.",
+      "reference": "public/buildings/guild-scene.png",
+      "revisionReason": "Nettoyage des franges rouges de détourage signalées en revue",
+      "selected": true
+    },
+    {
+      "file": "public/buildings/academy-scene.png",
+      "source": "exec-a1d5a6c0-b2c3-4bfc-a328-ef7f9eee25ec.png",
+      "prompt": "Use case: precise-object-edit. Edit target: this isolated transparent medieval building game sprite. Technical edge cleanup only: remove the unnatural vivid RED/MAGENTA matte fringe and scattered red pixels along the outer silhouette, especially along the cobblestone base and around small rooftop ornaments. Replace contaminated edge colors with locally correct neutral stone/wood/roof outline colors and clean antialiasing against transparent alpha. Preserve the entire building design, all interior colors and textures, signage symbols, windows, geometry, composition, scale, canvas dimensions and transparent margins exactly. Keep natural red-brown roof tiles and any intentional red banners INSIDE the building unchanged. Preserve true alpha transparency; no colored backdrop, no checkerboard, no beige rectangle. Do not redraw or add anything. Production-ready clean cutout with NO colored halo on either light cream or dark blue backgrounds.",
+      "reference": "public/buildings/academy-scene.png",
+      "revisionReason": "Nettoyage des franges rouges de détourage signalées en revue",
+      "selected": true
+    }
+  ]
+}

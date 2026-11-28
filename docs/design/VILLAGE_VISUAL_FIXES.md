@@ -2,6 +2,8 @@
 
 Correction autorisée le 27 novembre 2026 sur `feat/v1.38_village_relooking` (base `55203a0`). Reprise sélective du correctif historique `4ed4c49`, sans fusion de son ancienne branche.
 
+Ce document décrit le correctif livré dans `637dc24`. La création ultérieure des scènes peintes de Millhaven/Ironhaven est documentée dans [VILLAGE_SCENES.md](VILLAGE_SCENES.md).
+
 ## Périmètre
 
 Greywatch (scène peinte), Millhaven et Ironhaven (plans parchemin). Les corrections partagées s'appliquent aussi aux localités de Map 2, qui restent gelées. Les quatre fonds de Greywatch et les règles de génération, horaires, accès et sauvegardes sont conservés.

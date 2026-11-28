@@ -9,8 +9,8 @@ import InformantsPanel from '../components/InformantsPanel'
 import { BLD_POS } from './safezone/constants'
 import NpcOverlay from './safezone/NpcOverlay'
 import VilBuilding from './safezone/VilBuilding'
-import GreywatchScene from './safezone/GreywatchScene'
-import { GREYWATCH_SCENE } from './safezone/villageScenes'
+import VillageScene from './safezone/VillageScene'
+import { VILLAGE_SCENES } from './safezone/villageScenes'
 import ChurchPanel, { ChurchPrayBlock } from './safezone/ChurchPanel'
 import MerchantPanel from './safezone/MerchantPanel'
 import AlchemyPanel from './safezone/AlchemyPanel'
@@ -128,7 +128,7 @@ export default function SafeZone() {
     guild: { icon: '⚜', name: "Adventurers' Guild", color: '#c084fc' }, // GLD01
   }
 
-  const isGreywatch = location.id === 'greywatch'
+  const scene = VILLAGE_SCENES[location.id]
   const leaveVillage = () => {
     setActiveBuilding(null)
     setScreen('world_map')
@@ -138,7 +138,7 @@ export default function SafeZone() {
       key={id}
       id={id}
       info={BUILDING_INFO[id]}
-      position={isGreywatch ? GREYWATCH_SCENE.buildings[id] : undefined}
+      position={scene?.buildings[id]}
       closed={!isBuildingOpen(id, world.tickCount)}
       locked={!isBuildingUnlocked(id)}
       lockReason={buildingLockReason(id)}
@@ -149,7 +149,7 @@ export default function SafeZone() {
   return (
     <>
       {/* ── Carte du village (parchemin) ─────────────────────────────── */}
-      <div className={`parchment fill village${isGreywatch ? ' village-greywatch' : ''}`}>
+      <div className={`parchment fill village${scene ? ' village-painted' : ''}`}>
         <ParchmentFrame variant="vine" />
 
         <button className="back-btn" onClick={leaveVillage}>
@@ -177,15 +177,16 @@ export default function SafeZone() {
           )}
         </div>
 
-        {isGreywatch ? (
-          <GreywatchScene
+        {scene ? (
+          <VillageScene
+            scene={scene}
             tick={world.tickCount}
             heroName={hero.name}
             buildings={buildings}
             onLeave={leaveVillage}
           >
             {buildingCards}
-          </GreywatchScene>
+          </VillageScene>
         ) : (
           <div className="village-plan" data-testid="village-plan">
             {/* Place centrale en terre battue */}

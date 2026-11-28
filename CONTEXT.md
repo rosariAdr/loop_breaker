@@ -2,9 +2,15 @@
 
 > **Comment utiliser ce fichier** : copier-coller (ou attacher) dans une conversation Claude Chat ou Claude Code pour reprendre le projet. Self-contained — un Claude sans contexte peut le lire en 5 min et comprendre l'état complet. **Mettre à jour à chaque fin de session.** Backlog détaillé : `TASKS.md`. Historique : `docs/CHANGELOG.md`. Specs de design : `docs/DESIGN.md`. *(Toute la doc est dans `docs/` — REORG01.)*
 
-**Dernière mise à jour : 2026-11-27** — corrections visuelles des villages sur `feat/v1.38_village_relooking`, campagne et sauvegardes v4 conservées. Détail : `docs/design/VILLAGE_VISUAL_FIXES.md` et `[Unreleased]` du changelog.
+**Dernière mise à jour : 2026-11-28** — scènes peintes des trois localités jouables et nouvelles façades Académie/Guilde ; porte verte et comparatif visuel vérifiés. Campagne et sauvegardes v4 conservées. Détails : `docs/design/VILLAGE_SCENES.md` et `[Unreleased]` du changelog.
 
-### Villages — correction du rendu (27 novembre 2026)
+### Villages — nouveaux affichages (27 novembre 2026)
+
+- `VillageScene` partagé et scènes déclaratives pour Greywatch, Millhaven (moulin et routes de convois) et Ironhaven (cour pavée fortifiée), avec quatre éclairages chacun. Façades transparentes de l’Académie et de la Guilde ; génération, horaires, verrous et panneaux conservés.
+- Enseignes et couloirs des portes dégagés après revue croisée et reproduction des collisions. Repli Map 2 maintenu, sans ouvrir sa progression, avec contrôle géométrique isolé de Stonehaven.
+- Assets générés avec ImageGen intégré, prompts/révisions dans `docs/design/VILLAGE_SCENES_PROMPTS.json`. Validation finale et captures : `docs/design/VILLAGE_SCENES.md`.
+
+### Villages — correctif de rendu livré dans `637dc24` (27 novembre 2026)
 
 - Stage logique conservé avant scale ; polices chargées depuis HTML ; bâtiments Closed/Locked opaques et légendés. Ancrage du héros limité aux villages, marges des sprites et éclairage de Greywatch ajustés.
 - Façades détourées entraîneuse/maître forgeron réutilisées depuis l’historique, originaux conservés ; puits illustré dans les plans génériques ; titre, Guilde et Académie dégagés. Millhaven/Ironhaven gardent leur direction parchemin ; Map 2 reste gelée.

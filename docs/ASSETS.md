@@ -17,7 +17,7 @@ Licences brutes archivées dans `public/ASSET_LICENSES/` (committé avec les ass
 | Asset | Fichiers | Source | Statut |
 |---|---|---|---|
 | **Héros** (placeholder) | `public/sprites/hero/{idle,walking,dying}/NN.png` | CraftPix — *Chibi Necromancer of the Shadow* (variant 1) | ⚠️ **Placeholder** : rend plus sinistre qu'héroïque → à remplacer par un chibi héroïque lumineux **sans toucher au layout**. Mapping : `idle` = repos/carte, `walking` = déplacement entre nodes, `dying` = mort en combat. |
-| Façades de bâtiments | `public/buildings/<id>.png` | générées (figurines) | ✅ **7/9 liées** (inn/church/merchant/alchemy/blacksmith + variantes `knight_trainer-scene.png` et `master_smith-scene.png`) ; academy/guild → placeholder légendé ; originaux conservés |
+| Façades de bâtiments | `public/buildings/<id>.png` | générées (figurines) | ✅ **9/9 liées** (inn/church/merchant/alchemy/blacksmith + variantes `knight_trainer-scene.png`, `master_smith-scene.png`, `academy-scene.png` et `guild-scene.png`) ; originaux conservés |
 | Monstres de surface | `public/monsters/<id>.png` (+ variantes `_2/_3`) | générées (figurines sur socle) | ✅ **16/16 liés** (via `MonsterPortrait`, fallback emoji) |
 | Boss / Grimspire / réserve | — | à sourcer | ❌ emoji fallback |
 | Puits et décors Greywatch | `public/villages/greywatch/` | générés | ✅ Puits partagé avec les plans génériques ; autres décors propres à Greywatch |
@@ -48,3 +48,7 @@ Emoji en stand-in (⚔ 🛡 🪙 🌙 🛏 🍺 ⛪ 🎪 🔒 ☀ ⚡ ✦) → r
 ## Variantes de façades pour les villages
 
 Les variantes détourées `public/buildings/knight_trainer-scene.png` et `public/buildings/master_smith-scene.png` proviennent du correctif historique `4ed4c49` (ImageGen, édition avec transparence). Intégration sélective le 27 novembre 2026 ; sources originales inchangées. Prompts et limites : [corrections visuelles des villages](design/VILLAGE_VISUAL_FIXES.md#assets-et-prompts).
+
+## Scènes peintes des localités jouables
+
+Greywatch conserve ses assets de référence. Millhaven et Ironhaven disposent chacune des fonds `background-{day,afternoon,dusk,night}.png` sous `public/villages/<id>/` (1536×1024 RGB). L’Académie et la Guilde utilisent `public/buildings/{academy,guild}-scene.png` (1254×1254 RGBA). Génération et nettoyage des variantes : ImageGen intégré, 27 novembre 2026. [Direction et validation](design/VILLAGE_SCENES.md), [prompts exacts et sorties retenues](design/VILLAGE_SCENES_PROMPTS.json).

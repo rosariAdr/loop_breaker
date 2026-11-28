@@ -14,11 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Épreuve répétable du Sentinelle : deux victoires manuelles consécutives donnent un orbe garanti. Premier orbe pour Thornmarsh ; orbes suivants pour deux améliorations maximum de Graven Edge (coûts 1 puis 2 orbes).
 - Interactions des ruines, prochaine destination dans le journal/carte, rapports de mission et accès jouable aux boss des donjons existants. Les donjons utilisent un affrontement direct avec leur boss ; le parcours multi-salles reste au backlog.
 
+- Façades transparentes de l’Académie et de la Guilde, générées dans la famille graphique des bâtiments existants ; provenance et prompts conservés.
+
 ### Changed
 - L'idle global est appris à la remise de MQ01 ; chaque espèce conserve son seuil de cinq victoires. Les anciennes parties ayant déjà maîtrisé une espèce conservent l'accès.
 - Sauvegardes en version 4 : migration idempotente des événements, choix, épreuve et accès historiques ; reprise des anciennes quêtes de Millhaven sans reset.
 - Les accès à Blighted Road, Grimspire et aux boss suivent la campagne. Les rumeurs et quêtes secondaires ne contournent plus ces portes. Les lieux gelés de Map 2 restent gelés.
 - Vitest ne découvre que les tests de `src/`, excluant les copies des anciens worktrees.
+
+- Affichages peints dédiés à Millhaven et Ironhaven (jour, après-midi, crépuscule, nuit), composant de scène commun avec Greywatch et implantations ménageant les enseignes et les passages. Repli des lieux gelés conservé.
 
 ### Fixed
 - Dépendance circulaire de Millhaven : nouvelle liaison vers Wildmere Hills avant l'ouverture d'Ironhaven.

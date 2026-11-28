@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Village fallback — component fixture</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import React from 'react'
+      import { createRoot } from 'react-dom/client'
+      import SafeZone from '../../src/screens/SafeZone.jsx'
+      import { useGameStore } from '../../src/store/gameStore.js'
+      import '../../src/index.css'
+
+      // Fixture de composant : contrôle du repli gelé sans ouvrir la progression Map 2.
+      useGameStore.getState().resetGame()
+      useGameStore.setState((state) => ({
+        world: {
+          ...state.world,
+          currentZone: 'grimspire',
+          currentLocation: 'stonehaven',
+          tickCount: 10,
+        },
+      }))
+      createRoot(document.getElementById('root')).render(
+        React.createElement(
+          'div',
+          { className: 'lb-stage' },
+          React.createElement(
+            'div',
+            { className: 'lb-canvas' },
+            React.createElement(
+              'div',
+              { style: { position: 'absolute', inset: '100px 22px 22px' } },
+              React.createElement(SafeZone),
+            ),
+          ),
+        ),
+      )
+    </script>
+  </body>
+</html>

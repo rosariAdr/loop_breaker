@@ -14,6 +14,10 @@ export function getVillageLighting(tick) {
 
 // Coordonnées des pieds des sprites, dans le fond 1536 × 1024.
 export const GREYWATCH_SCENE = {
+  id: 'greywatch',
+  name: 'Greywatch',
+  label: 'Greywatch village',
+  backgroundAlt: 'Greywatch countryside and watchtower',
   root: ROOT,
   buildings: {
     inn: { x: 34, y: 43, width: 18 },
@@ -100,4 +104,84 @@ export function isVillageNpcVisible(npc, tick) {
   if (!npc.hours) return true
   const hour = villageHour(tick)
   return hour >= npc.hours.from && hour < npc.hours.to
+}
+
+// Localités actives uniquement : les plans de Map 2 restent sur leur repli parchemin.
+export const VILLAGE_SCENES = {
+  greywatch: GREYWATCH_SCENE,
+  millhaven: {
+    id: 'millhaven',
+    name: 'Millhaven',
+    label: 'Millhaven village',
+    backgroundAlt: 'Millhaven mill and caravan square',
+    root: '/villages/millhaven',
+    buildings: {
+      inn: { x: 30, y: 44, width: 18 },
+      church: { x: 70, y: 44, width: 16 },
+      merchant: { x: 85, y: 62, width: 15 },
+      alchemy: { x: 76, y: 80, width: 16 },
+      blacksmith: { x: 12, y: 59, width: 15 },
+      knight_trainer: { x: 22, y: 83, width: 13 },
+      master_smith: { x: 35, y: 77, width: 14 },
+    },
+    decorations: [
+      {
+        id: 'well',
+        src: `${ROOT}/well.png`,
+        alt: 'Village well',
+        x: 50,
+        y: 61,
+        width: 12,
+        bottomInset: 5.18,
+      },
+      {
+        id: 'cart',
+        src: `${ROOT}/cart.png`,
+        alt: 'Wooden cart',
+        x: 61,
+        y: 73,
+        width: 7,
+        bottomInset: 13.4,
+      },
+    ],
+    npcs: [{ ...GREYWATCH_SCENE.npcs.find((npc) => npc.id === 'children'), x: 55, y: 72 }],
+    exits: [
+      { id: 'south', x: 49, y: 92 },
+      { id: 'east', x: 90, y: 40 },
+    ],
+    hero: { x: '45%', y: '64%' },
+  },
+  ironhaven: {
+    id: 'ironhaven',
+    name: 'Ironhaven',
+    label: 'Ironhaven city',
+    backgroundAlt: 'Ironhaven fortified city courtyard',
+    root: '/villages/ironhaven',
+    buildings: {
+      inn: { x: 22, y: 52, width: 16 },
+      church: { x: 73, y: 54, width: 14 },
+      guild: { x: 50, y: 43, width: 18 },
+      merchant: { x: 87, y: 76, width: 13 },
+      academy: { x: 72, y: 83, width: 15 },
+      alchemy: { x: 30, y: 79, width: 14 },
+      blacksmith: { x: 15, y: 81, width: 16 },
+    },
+    decorations: [
+      {
+        id: 'well',
+        src: `${ROOT}/well.png`,
+        alt: 'Village well',
+        x: 50,
+        y: 62,
+        width: 10,
+        bottomInset: 5.18,
+      },
+    ],
+    npcs: [],
+    exits: [
+      { id: 'south', x: 49, y: 92 },
+      { id: 'east', x: 82, y: 30 },
+    ],
+    hero: { x: '42%', y: '63%' },
+  },
 }

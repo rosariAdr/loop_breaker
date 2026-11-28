@@ -32,6 +32,12 @@ for (const id of Object.keys(VILLAGES)) {
   for (const tick of [10, 15, 19, 22]) {
     test(`${id} ${tick}h — volumes opaques et panneau accessible`, async ({ page }, testInfo) => {
       await enterVillage(page, id, { tick })
+      await expect(page.getByTestId('village-scene')).toHaveAttribute('data-village', id)
+      const lighting = { 10: 'day', 15: 'afternoon', 19: 'dusk', 22: 'night' }[tick]
+      await expect(page.getByTestId('village-background')).toHaveAttribute(
+        'src',
+        `/villages/${id}/background-${lighting}.png`,
+      )
       const church = page.getByRole('button', { name: 'Church of the Old Gods', exact: true })
       await expect(church).toHaveCSS('opacity', '1')
       await expect(church).toHaveCSS('filter', 'none')
@@ -95,7 +101,7 @@ for (const id of Object.keys(VILLAGES)) {
   })
 }
 
-test('façades préparées dans les scènes génériques', async ({ page }, testInfo) => {
+test('façades préparées dans la scène de Millhaven', async ({ page }, testInfo) => {
   await enterVillage(page, 'millhaven', { allBuildings: true })
   for (const name of ['Dame Roswyn — Knight Trainer', 'Master Smith']) {
     const building = page.getByRole('button', { name, exact: true })
@@ -116,7 +122,7 @@ test('façades préparées dans les scènes génériques', async ({ page }, test
   })
 })
 
-test('puits illustré dans les scènes génériques', async ({ page }) => {
+test('puits illustré dans la scène de Millhaven', async ({ page }) => {
   await enterVillage(page, 'millhaven')
   await expect(page.getByTestId('village-well').locator('img')).toHaveAttribute(
     'src',
@@ -124,7 +130,7 @@ test('puits illustré dans les scènes génériques', async ({ page }) => {
   )
   const background = await page
     .getByTestId('village-well')
-    .evaluate((well) => getComputedStyle(well.firstElementChild).backgroundImage)
+    .evaluate((well) => getComputedStyle(well).backgroundImage)
   expect(background).toBe('none')
 })
 
@@ -140,7 +146,13 @@ for (const [width, height] of [
     const academy = await page
       .getByRole('button', { name: 'Academy of Magic', exact: true })
       .boundingBox()
-    expect(academy.y).toBeGreaterThan(well.y + well.height + 4)
+    // La scène peinte peut séparer les éléments horizontalement, sans les empiler.
+    const overlaps =
+      well.x < academy.x + academy.width &&
+      well.x + well.width > academy.x &&
+      well.y < academy.y + academy.height &&
+      well.y + well.height > academy.y
+    expect(overlaps).toBe(false)
   })
 }
 

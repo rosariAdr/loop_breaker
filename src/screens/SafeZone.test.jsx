@@ -146,11 +146,10 @@ describe('SafeZone — intégration de Greywatch', () => {
     },
   )
 
-  it('Millhaven conserve son affichage et ses chemins actuels', () => {
+  it('Millhaven utilise sa propre scène peinte et garde les commandes existantes', () => {
     useGameStore.setState((s) => ({ world: { ...s.world, currentLocation: 'millhaven' } }))
-    const { container } = render(<SafeZone />)
-    expect(screen.queryByRole('region', { name: 'Greywatch village' })).toBeNull()
-    expect(container.querySelector('.vil-paths')).toBeInTheDocument()
+    render(<SafeZone />)
+    expect(screen.getByRole('region', { name: 'Millhaven village' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'The Hearth Inn' })).toBeInTheDocument()
   })
 })

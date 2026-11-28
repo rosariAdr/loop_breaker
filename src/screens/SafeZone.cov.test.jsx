@@ -11,6 +11,7 @@ import { useGameStore } from '../store/gameStore'
 import { getActiveChurchQuests, CHURCH_ROTATION_DAYS } from '../data/churchQuests'
 import { MASTER_QUESTS } from '../data/masterQuests'
 import { getMasterQuestIdsAtLocation } from '../data/masters'
+import VilBuilding from './safezone/VilBuilding'
 
 // Ironhaven = ville (tous les bâtiments à panneau) ; midi → bâtiments ouverts.
 function enterCity(dayCount = 1) {
@@ -79,13 +80,33 @@ describe('TEST-COV01 — AcademyPanel : Trials of Mastery (ACA04)', () => {
   })
 })
 
-describe('TEST-COV01 — VilBuilding : chemin de repli (sans façade)', () => {
-  it('une ville rend à la fois une façade (.bld-facade) et un cadre de repli (.bld-frame)', () => {
+describe('VilBuilding — façades et repli', () => {
+  it('la Guilde et l’Académie possèdent désormais leurs façades', () => {
     enterCity()
-    const { container } = render(<SafeZone />)
-    // façade : bâtiments avec asset (inn/church/…)
-    expect(container.querySelector('.bld-facade')).not.toBeNull()
-    // repli : bâtiments hors BLD_FACADES (académie/guilde/maîtres) → cadre légendé
+    render(<SafeZone />)
+    for (const [name, id] of [
+      ["Adventurers' Guild", 'guild'],
+      ['Academy of Magic', 'academy'],
+    ]) {
+      expect(screen.getByRole('button', { name }).querySelector('img')).toHaveAttribute(
+        'src',
+        `/buildings/${id}-scene.png`,
+      )
+    }
+  })
+
+  it('un bâtiment sans illustration garde son cadre et sa légende après erreur image', () => {
+    const { container } = render(
+      <VilBuilding
+        id="missing_art"
+        info={{ name: 'Test workshop', icon: '⚒' }}
+        position={{ x: 50, y: 50, width: 10 }}
+      />,
+    )
     expect(container.querySelector('.bld-frame')).not.toBeNull()
+    const image = container.querySelector('img')
+    expect(image).toBeInTheDocument()
+    fireEvent.error(image)
+    expect(screen.getAllByText('Test workshop')).toHaveLength(2)
   })
 })

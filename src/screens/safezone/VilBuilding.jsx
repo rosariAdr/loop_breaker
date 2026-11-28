@@ -20,6 +20,7 @@ export default function VilBuilding({
       role="button"
       tabIndex={0}
       aria-label={info.name}
+      data-testid="village-building"
       data-state={state}
       onKeyDown={(event) => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -51,7 +52,7 @@ export default function VilBuilding({
           <ArtSlot caption={info.name} src={`/buildings/${id}.png`} w={120} h={80} />
         </div>
       )}
-      <div className="bld-sign">
+      <div className="bld-sign" data-testid={`building-sign-${id}`}>
         <span>{locked ? '🔒' : info.icon}</span>
         {info.name}
         {state !== 'open' && <span className="bld-state">{locked ? 'Locked' : 'Closed'}</span>}
