@@ -9,7 +9,7 @@ function ScenerySprite({ sprite }) {
       style={{
         left: `${sprite.x}%`,
         top: `${sprite.y}%`,
-        width: `${sprite.width}%`,
+        width: `calc(${sprite.width}% * var(--village-asset-scale, 1))`,
         zIndex: 10 + Math.round(sprite.y),
         '--sprite-bottom': `${sprite.bottomInset ?? 0}%`,
       }}

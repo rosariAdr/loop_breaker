@@ -80,11 +80,15 @@ describe('Greywatch — éclairage et décor', () => {
     }
   })
 
-  it('une forge remplace la maison décorative au même emplacement', () => {
+  it.each([
+    [['blacksmith'], 1],
+    [['master_smith'], 1],
+    [['blacksmith', 'master_smith'], 0],
+  ])('les ateliers %j remplacent leurs maisons décoratives', (workshops, remaining) => {
     const { rerender } = render(<Scene />)
     expect(screen.getAllByAltText('Village cottage')).toHaveLength(2)
-    rerender(<Scene buildings={['inn', 'church', 'blacksmith']} />)
-    expect(screen.getAllByAltText('Village cottage')).toHaveLength(1)
+    rerender(<Scene buildings={['inn', 'church', ...workshops]} />)
+    expect(screen.queryAllByAltText('Village cottage')).toHaveLength(remaining)
   })
 
   it('les deux portes permettent de quitter le village', () => {

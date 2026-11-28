@@ -22,10 +22,10 @@ export const GREYWATCH_SCENE = {
   buildings: {
     inn: { x: 34, y: 43, width: 18 },
     church: { x: 70, y: 44, width: 16 },
-    merchant: { x: 83, y: 62, width: 15 },
-    alchemy: { x: 73, y: 79, width: 16 },
-    blacksmith: { x: 18, y: 65, width: 17 },
-    master_smith: { x: 44, y: 81, width: 15 },
+    merchant: { x: 87, y: 62, width: 15 },
+    alchemy: { x: 68, y: 79, width: 16 },
+    blacksmith: { x: 12, y: 65, width: 17 },
+    master_smith: { x: 30, y: 81, width: 15 },
   },
   decorations: [
     {
@@ -41,8 +41,8 @@ export const GREYWATCH_SCENE = {
       id: 'cart',
       src: `${ROOT}/cart.png`,
       alt: 'Wooden cart',
-      x: 66,
-      y: 67,
+      x: 58,
+      y: 66,
       width: 10,
       bottomInset: 13.4,
     },
@@ -64,6 +64,7 @@ export const GREYWATCH_SCENE = {
       y: 80,
       width: 14,
       bottomInset: 8.21,
+      replacedBy: 'master_smith',
     },
   ],
   npcs: [
@@ -71,16 +72,16 @@ export const GREYWATCH_SCENE = {
       id: 'elder-moira',
       src: `${ROOT}/npcs/elder-moira.png`,
       alt: 'Elder Moira — Elder of Greywatch Village',
-      x: 27,
-      y: 67,
+      x: 41,
+      y: 72,
       width: 6,
     },
     {
       id: 'woodcutter',
       src: `${ROOT}/npcs/woodcutter.png`,
       alt: 'Village woodcutter',
-      x: 10,
-      y: 70,
+      x: 21,
+      y: 74,
       width: 6,
     },
     {
@@ -118,11 +119,11 @@ export const VILLAGE_SCENES = {
     buildings: {
       inn: { x: 30, y: 44, width: 18 },
       church: { x: 70, y: 44, width: 16 },
-      merchant: { x: 85, y: 62, width: 15 },
-      alchemy: { x: 76, y: 80, width: 16 },
-      blacksmith: { x: 12, y: 59, width: 15 },
+      merchant: { x: 89, y: 62, width: 15 },
+      alchemy: { x: 70, y: 80, width: 16 },
+      blacksmith: { x: 12, y: 56, width: 15 },
       knight_trainer: { x: 22, y: 83, width: 13 },
-      master_smith: { x: 35, y: 77, width: 14 },
+      master_smith: { x: 37, y: 77, width: 14 },
     },
     decorations: [
       {
@@ -149,7 +150,7 @@ export const VILLAGE_SCENES = {
       { id: 'south', x: 49, y: 92 },
       { id: 'east', x: 90, y: 40 },
     ],
-    hero: { x: '45%', y: '64%' },
+    hero: { x: '43%', y: '49%' },
   },
   ironhaven: {
     id: 'ironhaven',
@@ -158,13 +159,13 @@ export const VILLAGE_SCENES = {
     backgroundAlt: 'Ironhaven fortified city courtyard',
     root: '/villages/ironhaven',
     buildings: {
-      inn: { x: 22, y: 52, width: 16 },
-      church: { x: 73, y: 54, width: 14 },
+      inn: { x: 22, y: 48, width: 16 },
+      church: { x: 70, y: 50, width: 14 },
       guild: { x: 50, y: 43, width: 18 },
-      merchant: { x: 87, y: 76, width: 13 },
+      merchant: { x: 90, y: 76, width: 13 },
       academy: { x: 72, y: 83, width: 15 },
       alchemy: { x: 30, y: 79, width: 14 },
-      blacksmith: { x: 15, y: 81, width: 16 },
+      blacksmith: { x: 11, y: 81, width: 16 },
     },
     decorations: [
       {

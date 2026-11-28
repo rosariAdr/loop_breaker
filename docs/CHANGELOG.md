@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Affichages peints dédiés à Millhaven et Ironhaven (jour, après-midi, crépuscule, nuit), composant de scène commun avec Greywatch et implantations ménageant les enseignes et les passages. Repli des lieux gelés conservé.
 
+- Villages jouables : version B validée, carte plus haute au ratio 3:2, titre compact en surimpression et façades/décors/héros agrandis à ×1,2 ; implantations ajustées pour préserver enseignes, nom du héros et passages.
+
 ### Fixed
 - Dépendance circulaire de Millhaven : nouvelle liaison vers Wildmere Hills avant l'ouverture d'Ironhaven.
 - Plus de trois drops rares obligatoires sur le chemin principal ; objectifs et prérequis vérifiés par le store avant remise de récompenses.

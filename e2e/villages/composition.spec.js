@@ -19,7 +19,7 @@ test('repli Stonehaven — les nouvelles façades ne recouvrent pas le puits', a
   expect(overlaps).toBe(false)
 })
 
-for (const id of ['millhaven', 'ironhaven']) {
+for (const id of ['greywatch', 'millhaven', 'ironhaven']) {
   test(`${id} — enseignes dégagées avec tous les bâtiments`, async ({ page }) => {
     await enterVillage(page, id, { allBuildings: true })
     for (const building of ['inn', 'blacksmith']) {

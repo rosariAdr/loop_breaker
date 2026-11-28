@@ -31,7 +31,12 @@ export default function VilBuilding({
       style={{
         left: `${p.x}%`,
         top: `${p.y}%`,
-        ...(position ? { width: `${p.width}%`, zIndex: 10 + Math.round(p.y) } : {}),
+        ...(position
+          ? {
+              width: `calc(${p.width}% * var(--village-asset-scale, 1))`,
+              zIndex: 10 + Math.round(p.y),
+            }
+          : {}),
         '--art-bottom': `${BUILDING_ART[id]?.bottomInset ?? 0}%`,
       }}
       onClick={onClick}

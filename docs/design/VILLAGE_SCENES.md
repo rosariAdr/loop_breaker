@@ -64,3 +64,25 @@ npm run porte
 Les revues de composition, de couleurs/opacité et d'intégration ont été réalisées en lecture seule sur les captures et le diff finaux. Le comparatif avant/après permet de parcourir les trois lieux, les quatre heures et les compositions avec tous les bâtiments ; son chargement a été vérifié dans Chromium.
 
 La recette manuelle de release S2–S10 reste distincte des scénarios automatisés disponibles.
+
+## Agrandissement — version B validée le 28 novembre 2026
+
+La scène reprend les 88 pixels réservés au bandeau : marge haute de 22 pixels, ratio 3:2 conservé, titre de 23 pixels en surimpression. Le lieu et sa zone restent indiqués dans le fil d'Ariane ; seul le sous-titre du titre local est masqué. Les messages de campagne Halric/Vaern restent affichés.
+
+Les façades, décors, personnages et héros des scènes peintes reçoivent un coefficient commun de 1,2, en conservant leurs ancres au sol. Le gain de hauteur de la scène les agrandit également : le résultat correspond à l'aperçu B approuvé, soit environ 33 % de taille supplémentaire à 1920×1080 par rapport à `a0202b8`. Les fichiers PNG et le repli parchemin restent inchangés.
+
+La vérification avec tous les bâtiments a reproduit avant correction les occultations du maître forgeron et du marchand à Greywatch, de l'enseigne du marchand à Millhaven et de l'auberge à Ironhaven. Les implantations ont été écartées ; le maître forgeron remplace la maison sud lorsqu'il existe. Moira et le héros de Millhaven ont été repositionnés pour rester visibles.
+
+Les tests mesurent la taille de base d'une façade via sa largeur CSS calculée : `boundingBox()` inclut le grossissement temporaire de survol à ×1,025 et ne mesure donc pas ce contrat. Les gardes contrôlent aussi les extrémités des enseignes, le nom du héros et le couloir sud de chaque lieu. Les contrôles de hauteur et de grossissement ont d'abord échoué sur la version précédente.
+
+Le contrôle est répété à 22h avec tous les bâtiments : les libellés « Closed » élargissent les enseignes. Cette garde a reproduit le recouvrement du maître forgeron de Millhaven et de plusieurs enseignes autour de l'Académie d'Ironhaven, puis leurs implantations ont été espacées. La garde des maisons décoratives a aussi été volontairement cassée en retirant leur remplacement par le maître forgeron : l'absence attendue échoue bien, puis la source a été restaurée.
+
+L'analyse alpha en lecture seule du cycle idle confirme que le héros de Millhaven reste séparé du puits sur les frames existantes dans sa nouvelle position.
+
+Porte complète verte pour ce complément : lint, formatage, tests, build et Playwright. Les revues de composition, de couleurs/opacité et d'intégration sont favorables sur les captures finales de jour et de nuit. La galerie conserve les éclairages de référence et les compositions maximales de jour/nuit.
+
+```powershell
+$env:PORT_E2E='5324'
+$env:VITEST_MAX_WORKERS='3'
+npm run porte
+```

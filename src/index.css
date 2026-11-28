@@ -1613,13 +1613,23 @@ html.lb-no-anim *::after {
 
 /* Scènes peintes : sprites et accès partagent le repère du fond 3:2. */
 .village-painted .vil-header {
-  padding: 4px 28px 8px;
-  border-radius: 0 0 16px 16px;
-  background: rgba(246, 232, 196, 0.9);
+  top: 30px;
+  max-width: 50%;
+  padding: 5px 16px 6px;
+  border-radius: 6px;
+  background: rgba(246, 232, 196, 0.92);
+  box-shadow: 0 2px 8px #0003;
+}
+.village-painted .vil-header .zh-title {
+  font-size: 23px;
+  line-height: 1.2;
+}
+.village-painted .vil-header .zh-sub {
+  display: none;
 }
 .village-viewport {
   position: absolute;
-  inset: 110px 22px 22px;
+  inset: 22px;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -1640,6 +1650,7 @@ html.lb-no-anim *::after {
   pointer-events: none;
 }
 .village-scene {
+  --village-asset-scale: 1.2;
   position: relative;
   width: min(100cqw, 150cqh);
   aspect-ratio: 3 / 2;
@@ -1714,7 +1725,7 @@ html.lb-no-anim *::after {
 }
 .village-scene .hero-avatar {
   z-index: 70;
-  --village-hero-size: 9cqw;
+  --village-hero-size: calc(9cqw * var(--village-asset-scale));
 }
 .village-scene .hero-avatar .hero-name {
   font-size: clamp(8px, 0.85cqw, 11px);
